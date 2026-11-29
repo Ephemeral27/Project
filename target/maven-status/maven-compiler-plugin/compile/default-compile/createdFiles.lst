@@ -1,0 +1,4 @@
+com\group\educationalApp\MainApp.class
+com\group\educationalApp\numberRecognition\DiceController.class
+com\group\educationalApp\numberRecognition\DiceGame.class
+com\group\educationalApp\numberRecognition\DiceGenerator.class
