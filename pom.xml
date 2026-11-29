@@ -44,7 +44,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>com.group.educationalApp.MainApp</mainClass>
+                    <mainClass>com.group.educationalApp.app.MainApp</mainClass>
                 </configuration>
             </plugin>
 

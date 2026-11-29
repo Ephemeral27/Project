@@ -1,5 +1,6 @@
 package com.group.educationalApp.games.numberRecognition;
 import javafx.fxml.FXML;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -17,11 +18,13 @@ public class DiceController {
     int correctAnswer;
     int scoreValue;
     int triesValue;
+    double progress;
     @FXML
     private Label score;
     @FXML
     private Label tries;
-
+    @FXML
+    private ProgressBar progressBar;
     @FXML
     private Label answerMessage;
     @FXML
@@ -89,6 +92,10 @@ public class DiceController {
         //check if it matches the correct answer
         if (givenAnswer == correctAnswer){
             answerMessage.setText("Congrats! "+givenAnswer+" is the correct value!");
+            //increase score
+            increaseScore();
+            //generate new value
+            rollDice();
         }
         else {
             answerMessage.setText(""+givenAnswer+" isn't quite right, try again!");
@@ -118,7 +125,16 @@ public class DiceController {
     public void noTriesLeft(){
         //maybe make it change scenes instead first with a load screen??
         answerMessage.setText("You weren't able to recognise this number, let's try another!");
+        resetScore();
         rollDice();
     }
     //add score using progress bar (watch vid)
+    private void resetScore(){
+        progress = 0;
+        progressBar.setProgress(progress);
+    }
+    private void increaseScore(){
+        progress += 0.2;
+        progressBar.setProgress(progress);
+    }
 }
