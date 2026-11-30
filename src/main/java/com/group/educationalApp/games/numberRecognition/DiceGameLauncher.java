@@ -1,22 +1,33 @@
 package com.group.educationalApp.games.numberRecognition;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.Parent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import java.io.IOException;
 
 public class DiceGameLauncher extends Application {
     protected static int tries = 3;
     @Override
     public void start(Stage gameStage) throws Exception {
 
-        DiceGame diceGame = new DiceGame();
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/numberRecognition/difficultySelection.fxml")
+        );
 
-        Parent root = diceGame.getView();
+        Parent root = loader.load();
 
-        gameStage.setTitle("Dice Game - Testing");
-        gameStage.setScene(new Scene(root,600,600)); //scene width and height check with others to keep consistent
+        gameStage.setTitle("Difficulty Selection - Testing");
+        gameStage.setScene(new Scene(root, 600, 600));
         gameStage.show();
+        //DiceGame diceGame = new DiceGame();
+
+        //Parent root = diceGame.getView();
+
+        //gameStage.setTitle("Dice Game - Testing");
+        //gameStage.setScene(new Scene(root,600,600)); //scene width and height check with others to keep consistent
+        //gameStage.show();
     }
 
     public static void main(String[] args) {

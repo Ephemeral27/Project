@@ -1,5 +1,9 @@
 package com.group.educationalApp.games.numberRecognition;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -10,11 +14,15 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
 
 import javafx.event.ActionEvent;
+import javafx.stage.Stage;
 //import java.awt.*;
 //import java.awt.event.ActionEvent;
+import javax.swing.*;
+import java.io.IOException;
 import java.util.Objects;
 import java.util.Random;
 public class DiceController {
+    int limit;
     int correctAnswer;
     int scoreValue;
     int triesValue;
@@ -45,10 +53,31 @@ public class DiceController {
     @FXML
     private ImageView diceImage4;
 
+    //set limit based on difficulty
+    public void setDifficulty(Difficulty difficulty){
+        limit = difficulty.getMaxValue();
+    }
+    //go back to difficulty page
+    public void backToDifficultyPage(ActionEvent event) throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/numberRecognition/difficultySelection.fxml")
+        );
+
+        Parent root = loader.load();
+
+        // Find the current window
+        Stage stage = (Stage) ((Node) event.getSource())
+                .getScene().getWindow();
+
+        // Switch from difficulty screen to dice game
+        stage.setScene(new Scene(root, 600, 600));
+    }
+
     public void rollDice(){
         //call setscore and settries
         setTries();
-        int limit = 6;
+        //int limit = 6;
         //int correctAnswer;
         Random rand = new Random();
         int randomNum1 = rand.nextInt(1, limit + 1);
@@ -130,11 +159,16 @@ public class DiceController {
     }
     //add score using progress bar (watch vid)
     private void resetScore(){
+        scoreValue = 0;
         progress = 0;
         progressBar.setProgress(progress);
     }
     private void increaseScore(){
+        scoreValue ++;
         progress += 0.2;
         progressBar.setProgress(progress);
+    }
+    public int getScore(){
+        return scoreValue;
     }
 }
