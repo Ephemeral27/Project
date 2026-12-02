@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+<VBox prefHeight="395.0" prefWidth="316.0" spacing="25" style="-fx-background-color: #E1D6A9" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group.educationalApp.app.MainAppController">
+    <padding>
+        <!-- Adds 20px outside the left and right of the HBox -->
+        <Insets top="0" right="20" bottom="0" left="20" />
+    </padding>
+    <HBox alignment="CENTER" spacing="30">
+        <Label text="Welcome!" />
+    </HBox>
+    <HBox alignment="CENTER" spacing="30">
+
+        <TextField fx:id="studentID" prefHeight="34.0" prefWidth="250.0" promptText="Enter Student ID" />
+        <TextField fx:id="classroomID" prefHeight="35.0" prefWidth="250.0" promptText="Enter Classroom ID" />
+    </HBox>
+    <HBox alignment="CENTER" spacing="30">
+        <Button text="Login" />
+    </HBox>
+
+</VBox>
