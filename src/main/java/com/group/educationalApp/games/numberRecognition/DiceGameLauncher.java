@@ -9,8 +9,12 @@ import java.io.IOException;
 
 public class DiceGameLauncher extends Application {
     protected static int tries = 3;
+    /**
+     * Loads the Number Recognition Dice Game's difficulty screen
+     */
     @Override
-    public void start(Stage gameStage) throws Exception {
+    //changed from exception to IOExeption
+    public void start(Stage gameStage) throws IOException {
 
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/numberRecognition/difficultySelection.fxml")

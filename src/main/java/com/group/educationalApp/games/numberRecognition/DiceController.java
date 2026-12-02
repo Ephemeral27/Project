@@ -54,10 +54,21 @@ public class DiceController {
     private ImageView diceImage4;
 
     //set limit based on difficulty
+
+    /**
+     *Sets the activity's difficulty limit based on the given difficulty
+     * @param difficulty the given difficulty selected by the user: easy, medium, hard
+     */
     public void setDifficulty(Difficulty difficulty){
         limit = difficulty.getMaxValue();
     }
     //go back to difficulty page
+
+    /**
+     *
+     * @param event the node that triggered the method ( a button )
+     * @throws IOException if the FXML file cannot be accessed or an error occurs while doing so
+     */
     public void backToDifficultyPage(ActionEvent event) throws IOException {
 
         FXMLLoader loader = new FXMLLoader(
@@ -73,10 +84,38 @@ public class DiceController {
         // Switch from difficulty screen to dice game
         stage.setScene(new Scene(root, 600, 600));
     }
+    /**
+     * Initializes the activity. Resets Score, Tries (the students available attempts) and the progress bar
+     *
+     */
+    @FXML
+    public void initialize() {
+        // Initialize score
+        resetScore();
+        //scoreValue = 0;
+        score.setText("Score: " + scoreValue);
 
+        // Initialize tries
+        setTries(5);
+
+        // Initialize progress bar
+       //progress = 0;
+        //progressBar.setProgress(progress);
+
+        // Generate the first dice roll
+        //rollDice();
+    }
+
+    /**
+     * Generates 4 dice values between 1 and the given difficulty limit
+     * Loads the dice images to the screen.
+     * Also updates the correctAnswer variable
+     */
     public void rollDice(){
         //call setscore and settries
-        setTries();
+        //trying to change score setup
+        //setTries();
+
         //int limit = 6;
         //int correctAnswer;
         Random rand = new Random();
@@ -99,13 +138,27 @@ public class DiceController {
 
     }
     //get image paths
+
+    /**
+     * Retrieves and returns the Dice image at the file path created using the given diceValue
+     * @param diceValue the given dice number whose image we want to return
+     * @return newDice the dice image with the value diceValue
+     */
     private Image loadDiceImage(int diceValue) {
         String path = "/numberRecognition/"+diceValue+".png";
         Image newDice = new Image(Objects.requireNonNull(getClass().getResourceAsStream(path)));
         return newDice;
     }
 
-
+    /**
+     * Retrieves the student's answer and checks if it is the correct answer
+     * if it is the correct answer:
+     * loads the congratulation message, increases the score, and loads a new dice value
+     * if the answer is incorrect:
+     * loads a message prompting the student to try again, decreases tries, and loads a new dice value
+     * @param event the node that triggered the method ( a button )
+     * @throws java.lang.NumberFormatException is the value entered by the student is not a valid integer
+     */
     public void checkAnswer(ActionEvent event){
         //get student answer
         //if(studentAnswer.getText() instanceof Integer){
@@ -131,43 +184,87 @@ public class DiceController {
             //DiceGameLauncher.tries --;
             //have a method that lowers tries and another that handles when the user runs out of tires
             decreaseTries();
+            rollDice();
         }
         //return messages
         //update score
         //subtract chances
     }
 
-    public void setTries(){
-        triesValue = 3;
-        tries.setText("Tries left: "+triesValue);
-    }
+    //public void setTries(){
+        //triesValue = 3;
+        //triesValue = 5;
+        //tries.setText("Tries left: "+triesValue);
+    //}
+
+    /**
+     * updates the number of tries the user has
+     * @param value the number of tries given to the user
+     */
     public void setTries(int value){
         triesValue = value;
         tries.setText("Tries left: "+triesValue);
     }
+
+    /**
+     * decreases the number of tries the user has
+     */
     public void decreaseTries(){
-        setTries(--triesValue);
+        if (triesValue >0) {
+            setTries(--triesValue);
+        }
         if (triesValue == 0){
             noTriesLeft();
         }
     }
+
+    /**
+     * loads the user's final score once they have run out of tries
+     */
     public void noTriesLeft(){
         //maybe make it change scenes instead first with a load screen??
-        answerMessage.setText("You weren't able to recognise this number, let's try another!");
-        resetScore();
-        rollDice();
+        //answerMessage.setText("You weren't able to recognise this number, let's try another!");
+        //answerMessage.setText("Your Score !");
+        //resetScore();
+        //rollDice();
+
+        //print score
+        answerMessage.setText("Congrats, your score is "+scoreValue+"/5!");
+        //save score somehow to student profile
+
     }
     //add score using progress bar (watch vid)
+
+    /**
+     * resets the user's score and progress bar to 0 when the game resets
+     */
     private void resetScore(){
         scoreValue = 0;
         progress = 0;
         progressBar.setProgress(progress);
     }
+
+    /**
+     * increases the user's score and updates the progress bar whenever they get a question correct
+     */
     private void increaseScore(){
         scoreValue ++;
         progress += 0.2;
         progressBar.setProgress(progress);
     }
+
+    /**
+     * loads an message letting the user know they got a full score and save their score
+     */
+    private void completeScore(){
+        answerMessage.setText("Your have gotten all 5 points! Select try again to try another level!");
+        //update students score and save it
+    }
+
+    /**
+     * returns the user's score
+     * @return the user's final score once the activity is completed
+     */
     public int getScore(){
         return scoreValue;
     }

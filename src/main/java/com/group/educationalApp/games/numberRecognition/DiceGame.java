@@ -11,6 +11,11 @@ public class DiceGame{
     private Parent view;
     private Difficulty difficulty;
 
+    /**
+     * Loads the Number Recognition Dice activity
+     * @param difficulty the selected difficulty setting by the user for the activity
+     * @throws IOException if the FXML file cannot be accessed or an error occurs while doing so
+     */
     public DiceGame(Difficulty difficulty) throws IOException {
         this.difficulty = difficulty;
         FXMLLoader loader = new FXMLLoader(

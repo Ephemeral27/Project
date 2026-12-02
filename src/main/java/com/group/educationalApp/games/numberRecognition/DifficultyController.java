@@ -9,20 +9,34 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 public class DifficultyController {
-
+    /**
+     * Loads the number recognition activity with the Difficulty level EASY
+     */
     @FXML
     public void selectEasy(ActionEvent event) throws IOException{
         startGame(event, Difficulty.EASY);
     }
+    /**
+     * Loads the number recognition activity with the Difficulty level MEDIUM
+     */
     @FXML
     public void selectMedium(ActionEvent event) throws IOException{
         startGame(event, Difficulty.MEDIUM);
     }
+    /**
+     * Loads the number recognition activity with the Difficulty level HARD
+     */
     @FXML
     public void selectHard(ActionEvent event) throws IOException{
         startGame(event, Difficulty.HARD);
     }
 
+    /**
+     * Creates and loads a new dice game activity with the selected difficulty level
+     * @param event the Node the triggered the start method
+     * @param difficulty the selected difficulty level
+     * @throws IOException if an error occurs while loading the activity
+     */
     private void startGame(ActionEvent event, Difficulty difficulty)
             throws IOException {
 
