@@ -54,7 +54,7 @@
             <Label text="Number Estimation"
                    style="-fx-font-size: 18; -fx-font-weight: bold;"/>
 
-            <Button fx:id="numberRecognitionButton" text="Play" onAction="#openNumberEstimation"
+            <Button fx:id="numberEstimationButton" text="Play" onAction="#openNumberEstimation"
                     prefWidth="180" prefHeight="45"
                     style="-fx-background-color: #369DCB; -fx-background-radius: 12;
                            -fx-text-fill: white; -fx-font-size: 18; -fx-cursor: hand;"/>

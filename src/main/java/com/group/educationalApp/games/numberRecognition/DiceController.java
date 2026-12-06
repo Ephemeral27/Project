@@ -22,6 +22,8 @@ import java.io.IOException;
 import java.util.Objects;
 import java.util.Random;
 public class DiceController {
+    @FXML
+    public Button backToActivitiesButton;
     int limit;
     int correctAnswer;
     int scoreValue;
@@ -268,4 +270,20 @@ public class DiceController {
     public int getScore(){
         return scoreValue;
     }
+    @FXML
+    public void backToActivities() {
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource("/activitySelection/activitySelection.fxml")
+            );
+
+            Stage stage = (Stage) backToActivitiesButton.getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

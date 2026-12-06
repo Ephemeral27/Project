@@ -10,7 +10,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ActivitySelectionController {
-
+    @FXML
+    public Button numberEstimationButton;
     /**
      * Handles the Number Recognition button click.
      * Currently prints a message to the console.
@@ -43,7 +44,19 @@ public class ActivitySelectionController {
      * Currently prints a message to the console.
      */
     @FXML
-    private void openNumberEstimation() {
-        System.out.println("Number Estimation selected");
+    private void openNumberEstimation() throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/numberRecognition/estimation.fxml")
+        );
+
+        Parent root = loader.load();
+
+        Stage stage = (Stage) numberEstimationButton
+                .getScene().getWindow();
+
+        stage.setTitle("Number Recognition");
+        stage.setScene(new Scene(root, 600, 600));
+        stage.show();
     }
 }
