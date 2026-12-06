@@ -1,6 +1,13 @@
 package com.group.educationalApp.activitySelection;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class ActivitySelectionController {
 
@@ -8,9 +15,27 @@ public class ActivitySelectionController {
      * Handles the Number Recognition button click.
      * Currently prints a message to the console.
      */
+   // @FXML
+   // private void openNumberRecognition() {
+        //System.out.println("Number Recognition selected");
+    //}
     @FXML
-    private void openNumberRecognition() {
-        System.out.println("Number Recognition selected");
+    private Button numberRecognitionButton;
+    @FXML
+    private void openNumberRecognition() throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/numberRecognition/difficultySelection.fxml")
+        );
+
+        Parent root = loader.load();
+
+        Stage stage = (Stage) numberRecognitionButton
+                .getScene().getWindow();
+
+        stage.setTitle("Number Recognition");
+        stage.setScene(new Scene(root, 600, 600));
+        stage.show();
     }
 
     /**
