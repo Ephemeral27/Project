@@ -22,7 +22,14 @@ public class MainAppController {
     @FXML
     public Label welcomeMessage;
 
-    private final ApiClient apiClient = new ApiClient();
+    //private final ApiClient apiClient = new ApiClient();
+
+    //testing
+    private ApiClient apiClient = new ApiClient();
+    // Package-private: allows tests to inject a mock API client
+    void setApiClient(ApiClient apiClient) {
+        this.apiClient = apiClient;
+    }
 
     @FXML
     public void setWelcomeMessage(String message){
@@ -35,6 +42,13 @@ public class MainAppController {
         welcomeMessage.setText("");
         String id = studentID.getText().trim();
         String code = classroomID.getText().trim();
+        //make sure both inputs are flled
+        if (id.isEmpty() || code.isEmpty()) {
+            welcomeMessage.setText(
+                    "Please enter your Student ID and classroom code."
+            );
+            return;
+        }
 
         try {
 
@@ -65,17 +79,38 @@ public class MainAppController {
             stage.setScene(new Scene(root, 600, 600));
             stage.setTitle("Activity Selection");
 
-        } catch (IOException | InterruptedException ex) {
+        }
+        //testing
+        catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            welcomeMessage.setText(
+                    "Something went wrong. Please try again."
+            );
+        }
+        //catch (IOException | InterruptedException ex) {
 
-            ex.printStackTrace();
+            //ex.printStackTrace();
 
-            welcomeMessage.setText("Something went wrong. Please try again.");
+            //welcomeMessage.setText("Something went wrong. Please try again.");
 
-        } catch (RuntimeException ex) {
+        //}
+        catch (RuntimeException ex) {
 
             ex.printStackTrace();
 
             welcomeMessage.setText("Incorrect Student ID or classroom code");
+
+        }
+        //catch (IOException e) {
+            //throw new RuntimeException(e);
+        //}
+        catch (IOException ex) {
+
+            ex.printStackTrace();
+
+            welcomeMessage.setText(
+                    "Something went wrong. Please try again."
+            );
 
         }
     }
