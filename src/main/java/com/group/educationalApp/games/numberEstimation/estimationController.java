@@ -13,6 +13,12 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the Number Estimation activity.
+ * Displays a 0-100 number line and lets the student move a ball
+ * to a target number using the left/right buttons, then checks
+ * whether the ball lands on the correct number.
+ */
 public class estimationController {
 
     @FXML private Label targetLabel;
@@ -29,6 +35,9 @@ public class estimationController {
     private static final double LINE_END_X = 480;
     private static final double LINE_Y = 75;
 
+    /**
+     * Initializes the game state and draws the number line when the screen loads.
+     */
     @FXML
     public void initialize() {
         game = new estimationGame();
@@ -36,6 +45,10 @@ public class estimationController {
         drawNumberLine();
     }
 
+    /**
+     * Draws the base line, tick marks with labels every 10 units,
+     * and the movable ball on the number line.
+     */
     private void drawNumberLine() {
         numberLinePane.getChildren().clear();
 
@@ -65,26 +78,45 @@ public class estimationController {
         numberLinePane.getChildren().add(ball);
     }
 
+    /**
+     * Converts a number value (0-100) into its corresponding x-coordinate on the number line.
+     *
+     * @param value the number to convert
+     * @return the x-coordinate on the pane
+     */
     private double valueToX(int value) {
         return LINE_START_X + (value / 100.0) * (LINE_END_X - LINE_START_X);
     }
 
+    /**
+     * Updates the ball's on-screen position to match the game's current ball position.
+     */
     private void updateBallPosition() {
         ball.setCenterX(valueToX(game.getBallPosition()));
     }
 
+    /**
+     * Moves the ball one step to the left.
+     */
     @FXML
     public void moveLeft() {
         game.moveBall(-1);
         updateBallPosition();
     }
 
+    /**
+     * Moves the ball one step to the right.
+     */
     @FXML
     public void moveRight() {
         game.moveBall(1);
         updateBallPosition();
     }
 
+    /**
+     * Checks whether the ball is on the target number and updates the
+     * result label to show whether the student was correct.
+     */
     @FXML
     public void checkAnswer() {
         boolean correct = game.checkAnswer();
@@ -98,6 +130,9 @@ public class estimationController {
         }
     }
 
+    /**
+     * Returns to the activity selection screen.
+     */
     @FXML
     public void backToActivities() {
         try {
