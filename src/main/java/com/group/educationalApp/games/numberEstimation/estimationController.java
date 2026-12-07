@@ -32,34 +32,26 @@ public class estimationController {
 
     private estimationGame game;
     private Circle ball;
+    private boolean scoreSubmitted = false;
 
     private static final double LINE_START_X = 20;
     private static final double LINE_END_X = 480;
     private static final double LINE_Y = 75;
 
-    /**
-     * Initializes the game state and draws the number line when the screen loads.
-     */
     @FXML
     public void initialize() {
         game = new estimationGame();
+        scoreSubmitted = false;
         targetLabel.setText("Move the ball to: " + game.getTargetNumber());
         drawNumberLine();
     }
 
-    /**
-     * Draws the base line, tick marks with labels every 10 units,
-     * and the movable ball on the number line.
-     */
     private void drawNumberLine() {
         numberLinePane.getChildren().clear();
-
-        // Base line
         Line baseLine = new Line(LINE_START_X, LINE_Y, LINE_END_X, LINE_Y);
         baseLine.setStrokeWidth(2);
         numberLinePane.getChildren().add(baseLine);
 
-        // Tick marks every 10, from 0 to 100
         for (int i = 0; i <= 100; i += 10) {
             double x = valueToX(i);
             Line tick = new Line(x, LINE_Y - 8, x, LINE_Y + 8);
@@ -72,7 +64,6 @@ public class estimationController {
             numberLinePane.getChildren().add(tickLabel);
         }
 
-        // The ball
         ball = new Circle(8);
         ball.setStyle("-fx-fill: #369DCB;");
         ball.setCenterY(LINE_Y);
@@ -80,65 +71,54 @@ public class estimationController {
         numberLinePane.getChildren().add(ball);
     }
 
-    /**
-     * Converts a number value (0–100) into its corresponding x-coordinate on the number line.
-     *
-     * @param value the number to convert
-     * @return the x-coordinate on the pane
-     */
     private double valueToX(int value) {
         return LINE_START_X + (value / 100.0) * (LINE_END_X - LINE_START_X);
     }
 
-    /**
-     * Updates the ball's on-screen position to match the game's current ball position.
-     */
     private void updateBallPosition() {
         ball.setCenterX(valueToX(game.getBallPosition()));
     }
 
-    /**
-     * Moves the ball one step to the left.
-     */
     @FXML
     public void moveLeft() {
         game.moveBall(-1);
         updateBallPosition();
     }
 
-    /**
-     * Moves the ball one step to the right.
-     */
     @FXML
     public void moveRight() {
         game.moveBall(1);
         updateBallPosition();
     }
 
-    /**
-     * Checks whether the ball is on the target number and updates the
-     * result label to show whether the student was correct.
-     */
     @FXML
     public void checkAnswer() {
         boolean correct = game.checkAnswer();
         if (correct) {
             resultLabel.setText("Correct! Great job!");
             resultLabel.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #58A91C;");
-            try {
-                ScoreService.submitScore("Estimation", 10);
-            } catch (IOException | InterruptedException e) {
-                e.printStackTrace();
-            }
+            submitScoreOnce();
         } else {
             resultLabel.setText("Not quite — try again!");
             resultLabel.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #CC3333;");
         }
     }
 
-    /**
-     * Returns to the activity selection screen.
-     */
+    private void submitScoreOnce() {
+        if (!scoreSubmitted) {
+            try {
+                ScoreService.submitScore("Estimation", 10);
+                scoreSubmitted = true;
+            } catch (IOException | InterruptedException e) {
+                e.printStackTrace();
+                if (e instanceof InterruptedException) {
+                    Thread.currentThread().interrupt();
+                }
+                resultLabel.setText("Correct! But your score could not be saved.");
+            }
+        }
+    }
+
     @FXML
     public void backToActivities() {
         try {
