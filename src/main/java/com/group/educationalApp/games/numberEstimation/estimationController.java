@@ -2,6 +2,8 @@ package com.group.educationalApp.games.numberEstimation;
 
 import java.io.IOException;
 
+import com.group.educationalApp.app.api.ApiClient;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -31,6 +33,10 @@ public class estimationController {
     private estimationGame game;
     private Circle ball;
 
+    private ApiClient apiClient = new ApiClient();
+    private Long classroomId;
+    private String studentId;
+
     private static final double LINE_START_X = 20;
     private static final double LINE_END_X = 480;
     private static final double LINE_Y = 75;
@@ -43,6 +49,15 @@ public class estimationController {
         game = new estimationGame();
         targetLabel.setText("Move the ball to: " + game.getTargetNumber());
         drawNumberLine();
+    }
+
+    /**
+     * Receives the logged-in student's identifiers so this activity
+     * can report score updates back to the backend.
+     */
+    public void setStudentSession(Long classroomId, String studentId) {
+        this.classroomId = classroomId;
+        this.studentId = studentId;
     }
 
     /**
@@ -123,8 +138,13 @@ public class estimationController {
         if (correct) {
             resultLabel.setText("Correct! Great job!");
             resultLabel.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #58A91C;");
-            // TODO: save score/completion to student account (Observer notifies teacher)
-        } else {
+        try {
+            apiClient.submitScore(classroomId, studentId, "Estimation", 10);
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }        
+        } else 
+            {
             resultLabel.setText("Not quite — try again!");
             resultLabel.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #CC3333;");
         }
