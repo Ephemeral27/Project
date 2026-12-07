@@ -15,6 +15,7 @@ import java.io.IOException;
 
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
+import com.group.educationalApp.app.api.StudentSession;
 
 public class MainAppController {
     @FXML

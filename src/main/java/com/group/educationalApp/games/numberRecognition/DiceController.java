@@ -21,7 +21,11 @@ import javax.swing.*;
 import java.io.IOException;
 import java.util.Objects;
 import java.util.Random;
+
+import com.group.educationalApp.app.api.ScoreService;
+
 public class DiceController {
+    private boolean scoreSubmitted = false;
     @FXML
     public Button backToActivitiesButton;
     int limit;
@@ -67,7 +71,7 @@ public class DiceController {
     //go back to difficulty page
 
     /**
-     *
+     *returns the user to the difficulty seelction page and updates the user's score
      * @param event the node that triggered the method ( a button )
      * @throws IOException if the FXML file cannot be accessed or an error occurs while doing so
      */
@@ -85,6 +89,8 @@ public class DiceController {
 
         // Switch from difficulty screen to dice game
         stage.setScene(new Scene(root, 600, 600));
+        //update score
+        updateScore();
     }
     /**
      * Initializes the activity. Resets Score, Tries (the students available attempts) and the progress bar
@@ -100,12 +106,7 @@ public class DiceController {
         // Initialize tries
         setTries(5);
 
-        // Initialize progress bar
-       //progress = 0;
-        //progressBar.setProgress(progress);
-
-        // Generate the first dice roll
-        //rollDice();
+        scoreSubmitted = false;
     }
 
     /**
@@ -183,21 +184,12 @@ public class DiceController {
         }
         else {
             answerMessage.setText(""+givenAnswer+" isn't quite right, try again!");
-            //DiceGameLauncher.tries --;
-            //have a method that lowers tries and another that handles when the user runs out of tires
             decreaseTries();
             rollDice();
         }
-        //return messages
-        //update score
-        //subtract chances
+
     }
 
-    //public void setTries(){
-        //triesValue = 3;
-        //triesValue = 5;
-        //tries.setText("Tries left: "+triesValue);
-    //}
 
     /**
      * updates the number of tries the user has
@@ -224,18 +216,13 @@ public class DiceController {
      * loads the user's final score once they have run out of tries
      */
     public void noTriesLeft(){
-        //maybe make it change scenes instead first with a load screen??
-        //answerMessage.setText("You weren't able to recognise this number, let's try another!");
-        //answerMessage.setText("Your Score !");
-        //resetScore();
-        //rollDice();
 
         //print score
         answerMessage.setText("Congrats, your score is "+scoreValue+"/5!");
         //save score somehow to student profile
-
+        updateScore();
     }
-    //add score using progress bar (watch vid)
+
 
     /**
      * resets the user's score and progress bar to 0 when the game resets
@@ -251,12 +238,18 @@ public class DiceController {
      */
     private void increaseScore(){
         scoreValue ++;
+        score.setText("Score: " + scoreValue);
         progress += 0.2;
         progressBar.setProgress(progress);
+
+        if (scoreValue == 5) {
+            completeScore();
+            updateScore();
+        }
     }
 
     /**
-     * loads an message letting the user know they got a full score and save their score
+     * loads a message letting the user know they got a full score and save their score
      */
     private void completeScore(){
         answerMessage.setText("Your have gotten all 5 points! Select try again to try another level!");
@@ -270,6 +263,10 @@ public class DiceController {
     public int getScore(){
         return scoreValue;
     }
+
+    /**
+     * Returns the user to the activities page. Updates user's score
+     */
     @FXML
     public void backToActivities() {
         try {
@@ -280,9 +277,38 @@ public class DiceController {
             Stage stage = (Stage) backToActivitiesButton.getScene().getWindow();
 
             stage.setScene(new Scene(root));
+            //save score
+            updateScore();
 
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    //setting score
+    public void updateScore(){
+        if (!scoreSubmitted) {
+
+            try {
+
+                ScoreService.submitScore("NumberRecognition", scoreValue);
+
+                scoreSubmitted = true;
+
+                System.out.println("Score submitted successfully!");
+
+            } catch (IOException | InterruptedException ex) {
+
+                ex.printStackTrace();
+
+                if (ex instanceof InterruptedException) {
+                    Thread.currentThread().interrupt();
+                }
+
+                answerMessage.setText(
+                        "Your score could not be saved. Please try again."
+                );
+            }
         }
     }
 
