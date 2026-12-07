@@ -107,4 +107,60 @@ public class StudentService {
                     new IllegalArgumentException(
                         "Invalid student ID or classroom code"));
     }
+    
+ // Update the student's cumulative activity score
+    @Transactional
+    public Student updateScore(
+            Long classroomId,
+            String studentId,
+            String activityName,
+            int points) {
+
+        // Validate the points earned
+        if (points <= 0) {
+            throw new IllegalArgumentException(
+                    "Points must be positive");
+        }
+
+        // Find the student
+        Student student = studentRepository
+                .findByStudentIdAndClassroomId(
+                        studentId, classroomId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                            "Student not found in this classroom"));
+
+        // Update the corresponding activity score
+        switch (activityName) {
+
+            case "Estimation" -> {
+                if (student.getGrade() != 1
+                        && student.getGrade() != 2) {
+                    throw new IllegalArgumentException(
+                            "Activity not allowed for this grade");
+                }
+
+                student.setEstimationScore(
+                        Math.addExact(
+                            student.getEstimationScore(), points));
+            }
+
+            case "NumberRecognition" -> {
+                if (student.getGrade() != 2) {
+                    throw new IllegalArgumentException(
+                            "Activity not allowed for this grade");
+                }
+
+                student.setRecognitionScore(
+                        Math.addExact(
+                            student.getRecognitionScore(), points));
+            }
+
+            default -> throw new IllegalArgumentException(
+                    "Invalid activity name");
+        }
+
+        // Save the updated student
+        return studentRepository.save(student);
+    }
 }

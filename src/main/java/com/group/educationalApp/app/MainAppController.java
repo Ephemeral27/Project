@@ -1,5 +1,6 @@
 package com.group.educationalApp.app;
 import com.group.educationalApp.app.api.ApiClient;
+import com.group.educationalApp.app.api.StudentSession;
 import com.group.educationalApp.app.api.LoginResponse;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -55,6 +56,8 @@ public class MainAppController {
 
             LoginResponse response =
                     apiClient.login(id, code);
+            StudentSession.setStudent(response);
+            
             welcomeMessage.setText("Welcome " + response.name()+"!");
 
             // 2. Create a timer for 2 seconds

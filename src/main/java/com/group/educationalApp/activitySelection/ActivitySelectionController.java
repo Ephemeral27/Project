@@ -1,6 +1,8 @@
 package com.group.educationalApp.activitySelection;
 
 import javafx.fxml.FXML;
+import com.group.educationalApp.app.api.StudentSession;
+import com.group.educationalApp.app.api.LoginResponse;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -12,6 +14,29 @@ import java.io.IOException;
 public class ActivitySelectionController {
     @FXML
     public Button numberEstimationButton;
+    
+    @FXML
+    public void initialize() {
+
+        LoginResponse student = StudentSession.getStudent();
+
+        // Disable activities if no student is logged in
+        if (student == null) {
+            numberEstimationButton.setDisable(true);
+            numberRecognitionButton.setDisable(true);
+            return;
+        }
+
+        // Enable only activities allowed by the backend
+        numberEstimationButton.setDisable(
+            !student.allowedActivities().contains("Estimation")
+        );
+
+        numberRecognitionButton.setDisable(
+            !student.allowedActivities().contains("NumberRecognition")
+        );
+    }
+    
     @FXML
     public Button backToLogin;
     /**
@@ -70,6 +95,7 @@ public class ActivitySelectionController {
      */
     @FXML
     private void openLogin() throws IOException {
+    	StudentSession.clear();
 
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/MainApp/MainApp.fxml")

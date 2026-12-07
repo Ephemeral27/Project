@@ -21,16 +21,17 @@ public class NotificationController {
         this.notificationService = notificationService;
     }
 
-    // Create notification after activity completion
+    // Update score and create notification
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Notification createNotification(
             @RequestBody NotificationRequest request) {
 
         return notificationService.createNotification(
-            request.classroomId(),
-            request.studentId(),
-            request.activityName());
+                request.classroomId(),
+                request.studentId(),
+                request.activityName(),
+                request.pointsEarned());
     }
 
     // Retrieve all classroom notifications
@@ -39,7 +40,7 @@ public class NotificationController {
             @PathVariable Long classroomId) {
 
         return notificationService
-            .getNotifications(classroomId);
+                .getNotifications(classroomId);
     }
 
     // Retrieve unread classroom notifications
@@ -48,7 +49,7 @@ public class NotificationController {
             @PathVariable Long classroomId) {
 
         return notificationService
-            .getUnreadNotifications(classroomId);
+                .getUnreadNotifications(classroomId);
     }
 
     // Mark notification as read
@@ -57,13 +58,14 @@ public class NotificationController {
             @PathVariable Long notificationId) {
 
         return notificationService
-            .markAsRead(notificationId);
+                .markAsRead(notificationId);
     }
 
     // Data received from the activity system
     public record NotificationRequest(
-        Long classroomId,
-        String studentId,
-        String activityName
+            Long classroomId,
+            String studentId,
+            String activityName,
+            int pointsEarned
     ) {}
 }
