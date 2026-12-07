@@ -37,7 +37,9 @@
             <Label text="Number Recognition"
                    style="-fx-font-size: 18; -fx-font-weight: bold;"/>
 
-            <Button text="Play" onAction="#openNumberRecognition"
+            <Button text="Play"
+                    fx:id="numberRecognitionButton"
+                    onAction="#openNumberRecognition"
                     prefWidth="180" prefHeight="45"
                     style="-fx-background-color: #58A91C; -fx-background-radius: 12;
                            -fx-text-fill: white; -fx-font-size: 18; -fx-cursor: hand;"/>
@@ -63,6 +65,8 @@
     </HBox>
 
     <Button text="Back to Login"
+            fx:id="backToLogin"
+            onAction="#openLogin"
             prefWidth="150" prefHeight="40"
             style="-fx-background-color: #D9EACB; -fx-background-radius: 10;
                    -fx-font-size: 14; -fx-cursor: hand;"/>
