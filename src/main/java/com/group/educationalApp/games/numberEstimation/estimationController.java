@@ -2,7 +2,7 @@ package com.group.educationalApp.games.numberEstimation;
 
 import java.io.IOException;
 
-import com.group.educationalApp.app.api.ApiClient;
+import com.group.educationalApp.app.api.ScoreService;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,7 +17,7 @@ import javafx.stage.Stage;
 
 /**
  * Controller for the Number Estimation activity.
- * Displays a 0-100 number line and lets the student move a ball
+ * Displays a 0–100 number line and lets the student move a ball
  * to a target number using the left/right buttons, then checks
  * whether the ball lands on the correct number.
  */
@@ -33,10 +33,6 @@ public class estimationController {
     private estimationGame game;
     private Circle ball;
 
-    private ApiClient apiClient = new ApiClient();
-    private Long classroomId;
-    private String studentId;
-
     private static final double LINE_START_X = 20;
     private static final double LINE_END_X = 480;
     private static final double LINE_Y = 75;
@@ -49,15 +45,6 @@ public class estimationController {
         game = new estimationGame();
         targetLabel.setText("Move the ball to: " + game.getTargetNumber());
         drawNumberLine();
-    }
-
-    /**
-     * Receives the logged-in student's identifiers so this activity
-     * can report score updates back to the backend.
-     */
-    public void setStudentSession(Long classroomId, String studentId) {
-        this.classroomId = classroomId;
-        this.studentId = studentId;
     }
 
     /**
@@ -94,7 +81,7 @@ public class estimationController {
     }
 
     /**
-     * Converts a number value (0-100) into its corresponding x-coordinate on the number line.
+     * Converts a number value (0–100) into its corresponding x-coordinate on the number line.
      *
      * @param value the number to convert
      * @return the x-coordinate on the pane
@@ -138,13 +125,12 @@ public class estimationController {
         if (correct) {
             resultLabel.setText("Correct! Great job!");
             resultLabel.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #58A91C;");
-        try {
-            apiClient.submitScore(classroomId, studentId, "Estimation", 10);
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-        }        
-        } else 
-            {
+            try {
+                ScoreService.submitScore("Estimation", 10);
+            } catch (IOException | InterruptedException e) {
+                e.printStackTrace();
+            }
+        } else {
             resultLabel.setText("Not quite — try again!");
             resultLabel.setStyle("-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #CC3333;");
         }
