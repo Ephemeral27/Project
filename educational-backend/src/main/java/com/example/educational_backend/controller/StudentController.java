@@ -15,6 +15,7 @@ public class StudentController {
 
     private final StudentService studentService;
 
+    // Constructor injection
     public StudentController(StudentService studentService) {
         this.studentService = studentService;
     }
@@ -29,8 +30,7 @@ public class StudentController {
                 request.name(),
                 request.studentId(),
                 request.grade(),
-                request.classroomId()
-        );
+                request.classroomId());
     }
 
     // Retrieve students from a classroom
@@ -38,7 +38,8 @@ public class StudentController {
     public List<Student> getStudents(
             @PathVariable Long classroomId) {
 
-        return studentService.getStudentsByClassroom(classroomId);
+        return studentService
+                .getStudentsByClassroom(classroomId);
     }
 
     // Delete a student
@@ -48,7 +49,8 @@ public class StudentController {
             @PathVariable Long classroomId,
             @PathVariable String studentId) {
 
-        studentService.deleteStudent(classroomId, studentId);
+        studentService.deleteStudent(
+                classroomId, studentId);
     }
 
     // Data received from the frontend
@@ -58,7 +60,8 @@ public class StudentController {
             int grade,
             Long classroomId
     ) {}
-    
+
+    // Handle student-related errors
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> handleStudentError(
             IllegalArgumentException ex) {
@@ -73,39 +76,45 @@ public class StudentController {
                 .status(HttpStatus.CONFLICT)
                 .body(ex.getMessage());
     }
-    
- // Student login
+
+    // Student login
     @PostMapping("/login")
     public ResponseEntity<?> loginStudent(
             @RequestBody LoginRequest request) {
 
         try {
             Student student = studentService.loginStudent(
-                request.studentId(),
-                request.classroomCode()
-            );
+                    request.studentId(),
+                    request.classroomCode());
 
+            // Determine allowed activities by grade
             List<String> activities = switch (student.getGrade()) {
                 case 1 -> List.of("Estimation");
-                case 2 -> List.of("Estimation", "Activity2");
+                case 2 -> List.of(
+                        "Estimation", "NumberRecognition");
                 default -> List.of();
             };
 
+            // Return student information and cumulative scores
             return ResponseEntity.ok(
-                new LoginResponse(
-                    student.getId(),
-                    student.getName(),
-                    student.getStudentId(),
-                    student.getGrade(),
-                    student.getClassroom().getClassroomCode(),
-                    activities
-                )
+                    new LoginResponse(
+                            student.getId(),
+                            student.getName(),
+                            student.getStudentId(),
+                            student.getGrade(),
+                            student.getClassroom().getId(),
+                            student.getClassroom().getClassroomCode(),
+                            student.getEstimationScore(),
+                            student.getRecognitionScore(),
+                            activities
+                    )
             );
 
         } catch (IllegalArgumentException ex) {
+
             return ResponseEntity
-                .status(HttpStatus.UNAUTHORIZED)
-                .body(ex.getMessage());
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .body(ex.getMessage());
         }
     }
 
@@ -117,11 +126,14 @@ public class StudentController {
 
     // Data returned to JavaFX
     public record LoginResponse(
-    	    Long id,
-    	    String name,
-    	    String studentId,
-    	    int grade,
-    	    String classroomCode,
-    	    List<String> allowedActivities
-    	) {}
+            Long id,
+            String name,
+            String studentId,
+            int grade,
+            Long classroomId,
+            String classroomCode,
+            int estimationScore,
+            int recognitionScore,
+            List<String> allowedActivities
+    ) {}
 }

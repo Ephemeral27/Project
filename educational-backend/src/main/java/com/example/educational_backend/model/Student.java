@@ -18,6 +18,12 @@ public class Student {
 
     @Column(nullable = false)
     private int grade;
+    
+    @Column(nullable = false, columnDefinition = "integer default 0")
+    private int estimationScore = 0;
+
+    @Column(nullable = false, columnDefinition = "integer default 0")
+    private int recognitionScore = 0;
 
     @ManyToOne
     @JoinColumn(name = "classroom_id", nullable = false)
@@ -76,5 +82,20 @@ public class Student {
 
     public void setClassroom(Classroom classroom) {
         this.classroom = classroom;
+    }
+    public int getEstimationScore() {
+        return estimationScore;
+    }
+
+    public void setEstimationScore(int estimationScore) {
+        this.estimationScore = estimationScore;
+    }
+
+    public int getRecognitionScore() {
+        return recognitionScore;
+    }
+
+    public void setRecognitionScore(int recognitionScore) {
+        this.recognitionScore = recognitionScore;
     }
 }

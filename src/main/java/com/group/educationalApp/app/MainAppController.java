@@ -1,5 +1,6 @@
 package com.group.educationalApp.app;
 import com.group.educationalApp.app.api.ApiClient;
+import com.group.educationalApp.app.api.StudentSession;
 import com.group.educationalApp.app.api.LoginResponse;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,8 +11,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
 import java.io.IOException;
+
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
+import com.group.educationalApp.app.api.StudentSession;
 
 public class MainAppController {
     @FXML
@@ -49,36 +53,45 @@ public class MainAppController {
             );
             return;
         }
-
         try {
 
             LoginResponse response =
                     apiClient.login(id, code);
-
-            //System.out.println("Welcome " + response.name());
+            StudentSession.setStudent(response);
+            
             welcomeMessage.setText("Welcome " + response.name()+"!");
 
-            //System.out.println("Grade: " + response.grade());
+            // 2. Create a timer for 2 seconds
+            PauseTransition pause = new PauseTransition(Duration.seconds(1));
+            pause.setOnFinished(e -> {
+            try {
+                // 3. Load the activity selection page
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/activitySelection/activitySelection.fxml")
+                );
 
-            //System.out.println(
-                    //"Activities: " + response.allowedActivities()
-            //);
+                Parent root = loader.load();
 
-            // 3. Load the activity selection page
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/activitySelection/activitySelection.fxml")
-            );
+                // 4. Get the current window
+                Stage stage = (Stage) ((Node) event.getSource())
+                        .getScene().getWindow();
 
-            Parent root = loader.load();
+                // 5. Change the current scene
+                stage.setScene(new Scene(root, 600, 600));
+                stage.setTitle("Activity Selection");
+            }
+            catch (IOException ex) {
 
-            // 4. Get the current window
-            Stage stage = (Stage) ((Node) event.getSource())
-                    .getScene().getWindow();
+                ex.printStackTrace();
 
-            // 5. Change the current scene
-            stage.setScene(new Scene(root, 600, 600));
-            stage.setTitle("Activity Selection");
+                welcomeMessage.setText(
+                        "Something went wrong. Please try again."
+                );
 
+            }
+            });
+            //starts timer
+            pause.play();
         }
         //testing
         catch (InterruptedException ex) {
@@ -87,13 +100,7 @@ public class MainAppController {
                     "Something went wrong. Please try again."
             );
         }
-        //catch (IOException | InterruptedException ex) {
 
-            //ex.printStackTrace();
-
-            //welcomeMessage.setText("Something went wrong. Please try again.");
-
-        //}
         catch (RuntimeException ex) {
 
             ex.printStackTrace();
@@ -101,9 +108,6 @@ public class MainAppController {
             welcomeMessage.setText("Incorrect Student ID or classroom code");
 
         }
-        //catch (IOException e) {
-            //throw new RuntimeException(e);
-        //}
         catch (IOException ex) {
 
             ex.printStackTrace();
@@ -113,6 +117,7 @@ public class MainAppController {
             );
 
         }
+
     }
 
 }

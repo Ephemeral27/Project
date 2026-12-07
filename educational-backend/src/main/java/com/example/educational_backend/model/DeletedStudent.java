@@ -17,7 +17,10 @@ public class DeletedStudent {
     private int grade;
     private Long classroomId;
     private String classroomCode;
+    private int estimationScore;
+    private int recognitionScore;
     private LocalDateTime deletedAt;
+    
 
     // Required by JPA
     public DeletedStudent() {
@@ -29,6 +32,8 @@ public class DeletedStudent {
         this.name = student.getName();
         this.studentId = student.getStudentId();
         this.grade = student.getGrade();
+        this.estimationScore = student.getEstimationScore();
+        this.recognitionScore = student.getRecognitionScore();
         this.classroomId = student.getClassroom().getId();
         this.classroomCode = student.getClassroom().getClassroomCode();
         this.deletedAt = LocalDateTime.now();
@@ -64,6 +69,14 @@ public class DeletedStudent {
 
     public LocalDateTime getDeletedAt() {
         return deletedAt;
+    }
+    
+    public int getEstimationScore() {
+        return estimationScore;
+    }
+
+    public int getRecognitionScore() {
+        return recognitionScore;
     }
 }
 

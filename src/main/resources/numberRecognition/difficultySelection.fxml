@@ -10,25 +10,28 @@
       prefHeight="600.0"
       xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      style="-fx-background-color: #E1D6A9"
+      style="-fx-background-color: #EFF8E5; -fx-padding: 25;"
       fx:controller="com.group.educationalApp.games.numberRecognition.DifficultyController">
 
     <Label text="Choose Your Difficulty"
-           style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #369DCB;"/>
 
     <Button text="Easy"
             onAction="#selectEasy"
             prefWidth="180.0"
-            prefHeight="45.0"/>
+            prefHeight="45.0"
+            style="-fx-background-color: #58A91C; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
 
     <Button text="Medium"
             onAction="#selectMedium"
             prefWidth="180.0"
-            prefHeight="45.0"/>
+            prefHeight="45.0"
+            style="-fx-background-color: #369DCB; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
 
     <Button text="Hard"
             onAction="#selectHard"
             prefWidth="180.0"
-            prefHeight="45.0"/>
+            prefHeight="45.0"
+            style="-fx-background-color: #315C28; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
 
 </VBox>

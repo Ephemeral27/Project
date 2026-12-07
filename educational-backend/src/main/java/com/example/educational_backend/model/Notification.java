@@ -15,6 +15,7 @@ public class Notification {
     private String studentId;
     private String studentName;
     private String activityName;
+    private Integer pointsEarned;
     private String message;
     private boolean readStatus;
     private LocalDateTime createdAt;
@@ -39,6 +40,21 @@ public class Notification {
         this.readStatus = false;
         this.createdAt = LocalDateTime.now();
     }
+    
+    public Notification(Student student,
+            String activityName,
+            int pointsEarned) {
+
+this(student, activityName);
+
+this.pointsEarned = pointsEarned;
+
+this.message = studentName
+    + " earned "
+    + pointsEarned
+    + " points for "
+    + activityName;
+}
 
     public Long getId() {
         return id;
@@ -58,6 +74,10 @@ public class Notification {
 
     public String getActivityName() {
         return activityName;
+    }
+    
+    public Integer getPointsEarned() {
+        return pointsEarned;
     }
 
     public String getMessage() {
