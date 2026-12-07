@@ -61,4 +61,52 @@ public class ApiClient {
             );
         }
     }
+    
+ // Data sent to the backend after an activity
+    public record ScoreRequest(
+        Long classroomId,
+        String studentId,
+        String activityName,
+        int pointsEarned
+    ) {}
+
+    // Submit earned points and trigger a notification
+    public void submitScore(
+        Long classroomId,
+        String studentId,
+        String activityName,
+        int pointsEarned
+    ) throws IOException, InterruptedException {
+
+        ScoreRequest scoreRequest = new ScoreRequest(
+            classroomId,
+            studentId,
+            activityName,
+            pointsEarned
+        );
+
+        // Convert request into JSON
+        String json = mapper.writeValueAsString(scoreRequest);
+
+        // Build HTTP request
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(
+                "http://localhost:8080/api/notifications"))
+            .header("Content-Type", "application/json")
+            .POST(HttpRequest.BodyPublishers.ofString(json))
+            .build();
+
+        // Send request to the backend
+        HttpResponse<String> response = client.send(
+            request,
+            HttpResponse.BodyHandlers.ofString()
+        );
+
+        // Check whether submission succeeded
+        if (response.statusCode() != 201) {
+            throw new RuntimeException(
+                "Score submission failed: " + response.body()
+            );
+        }
+    }
 }
