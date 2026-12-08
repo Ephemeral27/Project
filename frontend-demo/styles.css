@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+:root { --green: #58a91c; --dark-green: #315c28; --pale: #eff8e5; --blue: #369dcb; --ink: #20311d; --muted: #6c7c67; }
+body { margin: 0; min-height: 100vh; background: var(--pale); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+.topbar { height: 76px; background: var(--green); color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 max(6vw, 22px); box-shadow: 0 3px 12px #315c2820; }
+.brand { color: white; font-size: 25px; font-weight: 800; text-decoration: none; letter-spacing: -.5px; }
+.tagline { font-size: 13px; opacity: .9; letter-spacing: .5px; }
+.container { width: min(920px, calc(100% - 36px)); margin: 48px auto 70px; }
+.screen { animation: appear .25s ease; }
+.hidden { display: none !important; }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.welcome, .page-heading { text-align: center; margin: 22px auto 30px; }
+.eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+h1 { color: var(--dark-green); font-size: clamp(28px, 5vw, 40px); margin: 0 0 10px; }
+p { color: var(--muted); line-height: 1.55; }
+.welcome p, .page-heading p { margin: 0; }
+.panel { background: white; border-radius: 22px; padding: 30px; box-shadow: 0 12px 35px #315c2810; }
+.login-panel { max-width: 430px; margin: auto; display: grid; gap: 10px; }
+label { color: var(--dark-green); font-weight: 700; font-size: 14px; margin-top: 8px; }
+input { width: 100%; min-width: 0; padding: 14px 15px; border: 1px solid #dce8d4; border-radius: 10px; font-size: 15px; outline: none; }
+input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #58a91c20; }
+.button { border: 0; border-radius: 11px; padding: 13px 20px; min-height: 45px; cursor: pointer; font-size: 15px; font-weight: 700; transition: transform .15s, filter .15s; }
+.button:hover, .difficulty:hover { transform: translateY(-2px); filter: brightness(.98); }
+.primary { background: var(--green); color: white; }
+.blue { background: var(--blue); color: white; }
+.full { width: 100%; margin-top: 12px; display: flex; justify-content: center; gap: 12px; }
+.hint { text-align: center; font-size: 12px; margin: 4px 0 0; }
+.activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 760px; margin: auto; }
+.activity-card { background: white; border-radius: 20px; padding: 28px; text-align: center; box-shadow: 0 12px 35px #315c2810; display: flex; flex-direction: column; align-items: center; }
+.activity-icon { font-weight: 900; font-size: 31px; margin: 8px 0 18px; }
+.green-icon { color: var(--green); }
+.blue-icon { color: var(--blue); }
+.activity-card h2 { color: var(--dark-green); font-size: 20px; margin: 0; }
+.activity-card p { min-height: 48px; font-size: 14px; }
+.quiet { display: block; margin: 28px auto 0; background: #d9eacb; color: var(--dark-green); }
+.text-button { border: 0; background: transparent; color: var(--dark-green); cursor: pointer; font-weight: 700; padding: 10px 0; }
+.back-button { margin-bottom: 12px; }
+.difficulty-list { max-width: 460px; margin: auto; display: grid; gap: 14px; }
+.difficulty { display: flex; justify-content: space-between; align-items: center; border: 0; border-radius: 14px; padding: 20px 24px; color: white; cursor: pointer; text-align: left; transition: transform .15s; }
+.difficulty strong { font-size: 18px; }.difficulty span { opacity: .9; font-size: 13px; }
+.easy { background: var(--green); }.medium { background: var(--blue); }.hard { background: var(--dark-green); }
+.game-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 12px 0 25px; }
+.game-heading h1 { font-size: 32px; }
+.stats { display: flex; gap: 16px; color: var(--muted); font-size: 13px; }
+.stats b { color: var(--dark-green); font-size: 19px; margin-left: 4px; }
+.dice-panel, .estimation-panel { max-width: 650px; margin: auto; text-align: center; }
+.instruction { margin: 0 0 22px; }
+.dice-grid { display: grid; grid-template-columns: repeat(2, 100px); justify-content: center; gap: 14px; margin: 20px 0 25px; }
+.die { width: 100px; height: 100px; border: 2px solid #dcebd2; border-radius: 18px; display: grid; place-items: center; font-size: 45px; font-weight: 800; color: var(--dark-green); background: #f8fcf5; box-shadow: 0 4px 10px #315c2810; }
+.answer-row { display: flex; max-width: 370px; gap: 10px; margin: 18px auto 0; }
+.answer-row input { flex: 1; }
+.feedback { min-height: 24px; font-weight: 700; margin: 16px 0 0; }
+.feedback.good { color: #31821b; }.feedback.bad { color: #b44b37; }
+.target { color: var(--dark-green); font-size: 18px; margin-bottom: 30px; }
+.target strong { color: var(--blue); font-size: 26px; }
+.number-line-wrap { padding: 15px 18px 35px; }
+.number-line { height: 70px; position: relative; }
+.line { position: absolute; left: 0; right: 0; top: 24px; height: 8px; border-radius: 8px; background: #dcebd2; }
+.line:before { content: ""; position: absolute; inset: 0; background: var(--blue); border-radius: inherit; opacity: .35; }
+.marker { position: absolute; z-index: 2; top: 9px; left: 50%; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); border: 5px solid white; box-shadow: 0 2px 9px #20311d35; transform: translateX(-50%); cursor: grab; }
+.marker:focus { outline: 3px solid #369dcb55; }
+.tick-labels { position: absolute; left: 0; right: 0; top: 48px; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.estimate-controls { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 4px 0 22px; color: var(--dark-green); }
+.estimate-controls span { min-width: 145px; }
+.estimation-panel > .button.primary { min-width: 180px; }
+footer { text-align: center; color: #81917b; font-size: 12px; padding: 0 15px 28px; }
+@media (max-width: 620px) { .activity-grid { grid-template-columns: 1fr; } .activity-card p { min-height: 0; } .game-heading { align-items: start; flex-direction: column; } .panel { padding: 22px 16px; } .answer-row { flex-direction: column; } .tagline { display: none; } }

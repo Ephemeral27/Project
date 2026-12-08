@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Adventures</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome">Math Adventures</a>
+    <span class="tagline">Learn · Play · Grow</span>
+  </header>
+
+  <main class="container">
+    <section id="loginScreen" class="screen">
+      <div class="welcome">
+        <div class="eyebrow">WELCOME, MATH EXPLORER!</div>
+        <h1>Ready for an adventure?</h1>
+        <p>Enter your student information to start learning through games.</p>
+      </div>
+      <form id="loginForm" class="panel login-panel">
+        <label for="studentId">Student ID</label>
+        <input id="studentId" name="studentId" placeholder="Enter Student ID" required>
+        <label for="classroomId">Classroom code</label>
+        <input id="classroomId" name="classroomId" placeholder="Enter Classroom code" required>
+        <button class="button primary full" type="submit">Login <span>→</span></button>
+        <p class="hint">Demo mode: enter any student ID and classroom code.</p>
+      </form>
+    </section>
+
+    <section id="activitiesScreen" class="screen hidden">
+      <div class="page-heading">
+        <div class="eyebrow">YOUR LEARNING SPACE</div>
+        <h1>Choose Your Activity</h1>
+        <p id="studentGreeting">Select a game to get started!</p>
+      </div>
+      <div class="activity-grid">
+        <article class="activity-card">
+          <div class="activity-icon green-icon">1 2 3</div>
+          <h2>Number Recognition</h2>
+          <p>Roll the dice, add the numbers, and test your math skills.</p>
+          <button class="button primary" id="openRecognition">Play Number Recognition</button>
+        </article>
+        <article class="activity-card">
+          <div class="activity-icon blue-icon">0 — 100</div>
+          <h2>Number Estimation</h2>
+          <p>Use the number line to find the target number.</p>
+          <button class="button blue" id="openEstimation">Play Number Estimation</button>
+        </article>
+      </div>
+      <button class="button quiet" id="logoutButton">← Back to Login</button>
+    </section>
+
+    <section id="difficultyScreen" class="screen hidden">
+      <button class="text-button back-button" data-screen="activitiesScreen">← Activities</button>
+      <div class="page-heading">
+        <div class="eyebrow">NUMBER RECOGNITION</div>
+        <h1>Choose Your Difficulty</h1>
+        <p>How challenging should your dice game be?</p>
+      </div>
+      <div class="difficulty-list">
+        <button class="difficulty easy" data-level="easy"><strong>Easy</strong><span>Numbers 1–3</span></button>
+        <button class="difficulty medium" data-level="medium"><strong>Medium</strong><span>Numbers 1–6</span></button>
+        <button class="difficulty hard" data-level="hard"><strong>Hard</strong><span>Numbers 1–9</span></button>
+      </div>
+    </section>
+
+    <section id="diceScreen" class="screen hidden">
+      <button class="text-button back-button" data-screen="difficultyScreen">← Difficulty</button>
+      <div class="game-heading">
+        <div><div class="eyebrow">NUMBER RECOGNITION</div><h1>Dice Challenge</h1></div>
+        <div class="stats"><span>Score <b id="score">0</b></span><span>Tries <b id="tries">5</b></span></div>
+      </div>
+      <div class="panel dice-panel">
+        <p class="instruction">Roll the dice and add all four numbers.</p>
+        <div class="dice-grid" id="diceGrid">
+          <div class="die">?</div><div class="die">?</div><div class="die">?</div><div class="die">?</div>
+        </div>
+        <button class="button blue" id="rollDice">🎲 Roll Dice</button>
+        <form id="answerForm" class="answer-row">
+          <input id="diceAnswer" type="number" min="0" placeholder="Your total" required>
+          <button class="button primary" type="submit">Check answer</button>
+        </form>
+        <p id="diceFeedback" class="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="estimationScreen" class="screen hidden">
+      <button class="text-button back-button" data-screen="activitiesScreen">← Activities</button>
+      <div class="page-heading">
+        <div class="eyebrow">NUMBER ESTIMATION</div>
+        <h1>Find the Number</h1>
+        <p>Move the marker to your best estimate.</p>
+      </div>
+      <div class="panel estimation-panel">
+        <div class="target">Move the marker to: <strong id="targetNumber">--</strong></div>
+        <div class="number-line-wrap">
+          <div class="number-line" id="numberLine">
+            <div class="line"></div>
+            <div class="marker" id="marker" role="slider" tabindex="0" aria-label="Your estimate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+            <div class="tick-labels"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          </div>
+        </div>
+        <div class="estimate-controls">
+          <button class="button blue" id="moveLeft" aria-label="Move left">◀</button>
+          <span>Your estimate: <strong id="estimateValue">50</strong></span>
+          <button class="button blue" id="moveRight" aria-label="Move right">▶</button>
+        </div>
+        <button class="button primary" id="checkEstimate">Check estimate</button>
+        <p id="estimateFeedback" class="feedback" aria-live="polite"></p>
+        <button class="text-button" id="newTarget">Try another number</button>
+      </div>
+    </section>
+  </main>
+  <footer>Math Adventures · A student learning demo</footer>
+  <script src="app.js"></script>
+</body>
+</html>
