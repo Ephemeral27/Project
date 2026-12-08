@@ -8,9 +8,16 @@ import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+
+/**
+ * Controller for the difficulty selection page. Starts the dice activity
+ * with the level the student picks.
+ */
 public class DifficultyController {
     /**
      * Loads the number recognition activity with the Difficulty level EASY
+     * @param event the button click that triggered the method
+     * @throws IOException if the activity cannot be loaded
      */
     @FXML
     public void selectEasy(ActionEvent event) throws IOException{
@@ -18,6 +25,8 @@ public class DifficultyController {
     }
     /**
      * Loads the number recognition activity with the Difficulty level MEDIUM
+     * @param event the button click that triggered the method
+     * @throws IOException if the activity cannot be loaded
      */
     @FXML
     public void selectMedium(ActionEvent event) throws IOException{
@@ -25,6 +34,8 @@ public class DifficultyController {
     }
     /**
      * Loads the number recognition activity with the Difficulty level HARD
+     * @param event the button click that triggered the method
+     * @throws IOException if the activity cannot be loaded
      */
     @FXML
     public void selectHard(ActionEvent event) throws IOException{

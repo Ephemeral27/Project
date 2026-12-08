@@ -1,14 +1,21 @@
-
 package com.group.educationalApp.app;
 
 import javafx.application.Platform;
 
 import java.util.concurrent.FutureTask;
 
+/**
+ * Test helper that starts the JavaFX toolkit once and runs code on the
+ * JavaFX application thread.
+ */
 public class MainAppJavaFXTestUtils {
 
+    /** Tracks whether the JavaFX toolkit has already been started. */
     private static boolean started = false;
 
+    /**
+     * Starts the JavaFX toolkit if it has not been started yet.
+     */
     public static synchronized void initializeJavaFX() {
 
         if (!started) {
@@ -23,6 +30,12 @@ public class MainAppJavaFXTestUtils {
         }
     }
 
+    /**
+     * Runs the given action on the JavaFX application thread and waits for it to finish.
+     *
+     * @param action the code to run
+     * @throws Exception if the action fails or the wait is interrupted
+     */
     public static void runOnFXThread(Runnable action)
             throws Exception {
 

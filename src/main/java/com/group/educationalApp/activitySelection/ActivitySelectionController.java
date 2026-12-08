@@ -11,23 +11,39 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Controller for the activity selection page. Enables only the activities
+ * the logged in student is allowed to use and opens the chosen activity.
+ */
 public class ActivitySelectionController {
+
+    /** Button that opens the Number Estimation activity. */
     @FXML
     public Button numberEstimationButton;
-    
+
+    /** Button that opens the Number Recognition activity. */
+    @FXML
+    private Button numberRecognitionButton;
+
+    /** Button that logs the student out and returns to the login page. */
+    @FXML
+    public Button backToLogin;
+
+    /**
+     * Disables the activity buttons if no student is logged in, otherwise
+     * enables only the activities allowed by the backend.
+     */
     @FXML
     public void initialize() {
 
         LoginResponse student = StudentSession.getStudent();
 
-        // Disable activities if no student is logged in
         if (student == null) {
             numberEstimationButton.setDisable(true);
             numberRecognitionButton.setDisable(true);
             return;
         }
 
-        // Enable only activities allowed by the backend
         numberEstimationButton.setDisable(
             !student.allowedActivities().contains("Estimation")
         );
@@ -36,19 +52,12 @@ public class ActivitySelectionController {
             !student.allowedActivities().contains("NumberRecognition")
         );
     }
-    
-    @FXML
-    public Button backToLogin;
+
     /**
-     * Handles the Number Recognition button click.
-     * Currently prints a message to the console.
+     * Opens the Number Recognition difficulty selection page.
+     *
+     * @throws IOException if the difficulty selection FXML file cannot be loaded
      */
-   // @FXML
-   // private void openNumberRecognition() {
-        //System.out.println("Number Recognition selected");
-    //}
-    @FXML
-    private Button numberRecognitionButton;
     @FXML
     private void openNumberRecognition() throws IOException {
 
@@ -67,8 +76,9 @@ public class ActivitySelectionController {
     }
 
     /**
-     * Handles the Number Estimation button click.
-     * Currently prints a message to the console.
+     * Opens the Number Estimation activity.
+     *
+     * @throws IOException if the estimation FXML file cannot be loaded
      */
     @FXML
     private void openNumberEstimation() throws IOException {
@@ -82,20 +92,19 @@ public class ActivitySelectionController {
         Stage stage = (Stage) numberEstimationButton
                 .getScene().getWindow();
 
-        stage.setTitle("Number Recognition");
+        stage.setTitle("Number Estimation");
         stage.setScene(new Scene(root, 600, 600));
         stage.show();
     }
 
     /**
-     * Handles the Back to Login button click.
-     * Loads the login page and displays it in the current window.
+     * Clears the current student session and returns to the login page.
      *
      * @throws IOException if the login FXML file cannot be loaded
      */
     @FXML
     private void openLogin() throws IOException {
-    	StudentSession.clear();
+        StudentSession.clear();
 
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/MainApp/MainApp.fxml")
@@ -106,7 +115,7 @@ public class ActivitySelectionController {
         Stage stage = (Stage) backToLogin
                 .getScene().getWindow();
 
-        stage.setTitle("Number Recognition");
+        stage.setTitle("Login");
         stage.setScene(new Scene(root, 600, 600));
         stage.show();
     }

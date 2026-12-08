@@ -7,7 +7,11 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import java.io.IOException;
 
+/**
+ * Launches the Number Recognition activity as a standalone application for testing.
+ */
 public class DiceGameLauncher extends Application {
+    /** Default number of tries. */
     protected static int tries = 3;
     /**
      * Loads the Number Recognition Dice Game's difficulty screen
@@ -34,6 +38,11 @@ public class DiceGameLauncher extends Application {
         //gameStage.show();
     }
 
+    /**
+     * Application entry point.
+     *
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
         launch(args);
     }

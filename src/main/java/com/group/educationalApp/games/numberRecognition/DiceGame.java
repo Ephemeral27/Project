@@ -7,8 +7,14 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Wraps the dice activity view and configures its controller with the chosen difficulty.
+ */
 public class DiceGame{
+    /** The loaded layout of the dice activity. */
     private Parent view;
+
+    /** The difficulty the student selected. */
     private Difficulty difficulty;
 
     /**
@@ -29,6 +35,11 @@ public class DiceGame{
         controller.setDifficulty(difficulty);
     }
 
+    /**
+     * Returns the loaded dice activity layout.
+     *
+     * @return the root node of the dice activity
+     */
     public Parent getView() {
         return view;
     }
