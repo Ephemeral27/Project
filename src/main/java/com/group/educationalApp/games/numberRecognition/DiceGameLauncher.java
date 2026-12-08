@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class DiceGameLauncher extends Application {
-    protected static int tries = 3;
+    //protected static int tries = 3;
     /**
      * Loads the Number Recognition Dice Game's difficulty screen
      */
