@@ -5,7 +5,7 @@ Homaira student#:222601165 email:homairah@my.yorku.ca Contribution:https://docs.
 
 Salma Abdi, Student number: 221979166, email: salma05@my.yorku.ca, contribution: Login Page and Number Recognition Activity, learning reflection: https://docs.google.com/document/d/12Cm2LtAg-mFZyFJPLyIng_-0lbQyT8MjEGQs07OlAJU/edit?usp=sharing
 
-Saronica Routh, Student number: 222319016, email: saronica@my.yorku.ca, contribution: Number Elimination Activity, Learning reflection: https://docs.google.com/document/d/1pXIUEXK4O5SXKXArt_T5hhmlOTfWotZcTgHTDtieSzA/edit?usp=sharing
+Saronica Routh, Student number: 222319016, email: saronica@my.yorku.ca, contribution: Number Estimation Activity, Learning reflection: https://docs.google.com/document/d/1pXIUEXK4O5SXKXArt_T5hhmlOTfWotZcTgHTDtieSzA/edit?usp=sharing
 
 Sophia Pimenovsky, Student number: 221963632, email: sophip@my.yorku.ca, contribution: Documentation + javadocs/comments, learning reflection: https://docs.google.com/document/d/1z1Ll74_dw6QcrKbEeXc-u4u5yj3mUDqoutWk7yOibg0/edit?usp=sharing
 
