@@ -1,0 +1,10 @@
+com.example.educational_backend
+com.example.educational_backend.controller
+com.example.educational_backend.model
+com.example.educational_backend.repository
+com.example.educational_backend.service
+com.group.educationalApp.activitySelection
+com.group.educationalApp.app
+com.group.educationalApp.app.api
+com.group.educationalApp.games.numberEstimation
+com.group.educationalApp.games.numberRecognition
