@@ -11,3 +11,7 @@ Sophia Pimenovsky, Student number: 221963632, email: sophip@my.yorku.ca, contrib
 
 Dominik Lizak, Student number: 222279269, email: dominikl@my.yorku.ca, contribution: Activity Selection Page
 reflection: https://docs.google.com/document/d/1NCB9kUgD04hY1yCaT0kdrV3o-ttVS-O6XRKUc96RItQ/edit?tab=t.0 
+<img width="1142" height="828" alt="image" src="https://github.com/user-attachments/assets/c5974fe6-662e-4801-8d88-cb5c53686635" />
+<img width="1114" height="701" alt="image" src="https://github.com/user-attachments/assets/bd6a0b06-6233-481a-8380-85753f7c5e0a" />
+<img width="1081" height="858" alt="image" src="https://github.com/user-attachments/assets/5f194b58-f4bc-4388-984e-414b04597d57" />
+<img width="1039" height="522" alt="image" src="https://github.com/user-attachments/assets/0d649785-97ab-4c14-9cd1-eaa7c0b90f0f" />
