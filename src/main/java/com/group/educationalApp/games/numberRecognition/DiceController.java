@@ -24,38 +24,70 @@ import java.util.Random;
 
 import com.group.educationalApp.app.api.ScoreService;
 
+/**
+ * Controller for the Number Recognition dice activity. Shows four dice and
+ * asks the student to enter their sum, tracking score, tries, and progress.
+ */
 public class DiceController {
+    /** Tracks whether the score has already been submitted for this round. */
     private boolean scoreSubmitted = false;
+
+    /** Button that returns the student to the activity selection page. */
     @FXML
     public Button backToActivitiesButton;
+
+    /** Highest number a die can show, set by the chosen difficulty. */
     int limit;
+
+    /** Sum of the four dice currently shown. */
     int correctAnswer;
+
+    /** Number of questions the student has answered correctly. */
     int scoreValue;
+
+    /** Number of tries the student has left. */
     int triesValue;
+
+    /** Current fill amount of the progress bar, from 0 to 1. */
     double progress;
+
+    /** Label that shows the student's current score. */
     @FXML
     private Label score;
+
+    /** Label that shows how many tries are left. */
     @FXML
     private Label tries;
+
+    /** Progress bar that fills as the student scores points. */
     @FXML
     private ProgressBar progressBar;
+
+    /** Label that shows feedback after each answer. */
     @FXML
     private Label answerMessage;
+
+    /** Text field where the student types their answer. */
     @FXML
     private TextField studentAnswer;
 
+    /** Button that submits the student's answer. */
     @FXML
     private Button check;
 
+    /** Image view for the first die. */
     @FXML
     private ImageView diceImage1;
 
+    /** Image view for the second die. */
     @FXML
     private ImageView diceImage2;
 
+    /** Image view for the third die. */
     @FXML
     private ImageView diceImage3;
 
+    /** Image view for the fourth die. */
     @FXML
     private ImageView diceImage4;
 
@@ -71,7 +103,7 @@ public class DiceController {
     //go back to difficulty page
 
     /**
-     *returns the user to the difficulty seelction page and updates the user's score
+     *returns the user to the difficulty selection page and updates the user's score
      * @param event the node that triggered the method ( a button )
      * @throws IOException if the FXML file cannot be accessed or an error occurs while doing so
      */
@@ -286,6 +318,9 @@ public class DiceController {
     }
 
     //setting score
+    /**
+     * Submits the student's score once, and shows a message if saving fails.
+     */
     public void updateScore(){
         if (!scoreSubmitted) {
 

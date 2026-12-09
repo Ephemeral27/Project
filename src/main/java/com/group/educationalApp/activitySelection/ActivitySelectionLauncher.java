@@ -5,6 +5,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * Launches the activity selection page as a standalone application.
+ */
 public class ActivitySelectionLauncher extends Application {
 
     /**

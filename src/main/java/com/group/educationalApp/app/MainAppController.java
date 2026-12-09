@@ -17,29 +17,58 @@ import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 import com.group.educationalApp.app.api.StudentSession;
 
+/**
+ * Controller for the login page. Validates the student ID and classroom code,
+ * logs the student in through the API, and moves to the activity selection page.
+ */
 public class MainAppController {
+
+    /** Text field where the student enters their student ID. */
     @FXML
     public TextField studentID;
+
+    /** Text field where the student enters their classroom code. */
     @FXML
     public TextField classroomID;
 
+    /** Label that shows welcome and error messages. */
     @FXML
     public Label welcomeMessage;
 
     //private final ApiClient apiClient = new ApiClient();
 
     //testing
+    /** Client used to send login requests to the backend. */
     private ApiClient apiClient = new ApiClient();
+
+    /**
+     * Replaces the default API client, used so tests can inject a mock.
+     *
+     * @param apiClient the API client to use for login requests
+     */
     // Package-private: allows tests to inject a mock API client
     void setApiClient(ApiClient apiClient) {
         this.apiClient = apiClient;
     }
 
+    /**
+     * Displays the given message in the welcome label.
+     *
+     * @param message the text to display
+     */
     @FXML
     public void setWelcomeMessage(String message){
         welcomeMessage.setText(message);
     }
 
+    /**
+     * Logs the student in using the entered student ID and classroom code.
+     * Shows an error message if a field is empty, the login fails, or the next
+     * page cannot be loaded. On success, shows a welcome message and loads the
+     * activity selection page after a short delay.
+     *
+     * @param event the button click that triggered the login
+     */
     @FXML
     public void loginStudent(ActionEvent event) {
         //testing
